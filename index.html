@@ -68,7 +68,7 @@
   .stat b{display:block;font-size:30px;color:var(--accent);font-weight:800;letter-spacing:-1px;line-height:1.1}
   .stat span{font-size:13.5px;color:var(--muted)}
 
-  .skills{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .skills{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
   .skill{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
   .skill .ic{width:42px;height:42px;border-radius:10px;background:var(--accent-bg);display:grid;place-items:center;margin-bottom:16px;color:var(--accent)}
   .skill .ic svg{width:22px;height:22px}
@@ -84,6 +84,9 @@
   .proj{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;display:flex;flex-direction:column;transition:.25s}
   .proj:hover{background:var(--card-h);border-color:#2d4a6b;transform:translateY(-3px)}
   .proj.hide{display:none}
+  .proj.wide{grid-column:1/-1}
+  .shots{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}
+  .shots img{width:100%;height:auto;display:block;border-radius:10px;border:1px solid var(--line);background:var(--bg2)}
   .proj-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:6px}
   .proj h3{font-size:19px;line-height:1.3}
   .course{font-size:13px;color:var(--accent-2);margin-bottom:12px}
@@ -126,6 +129,7 @@
     header{padding:70px 0 64px}
     section{padding:64px 0}
     .skills,.projects{grid-template-columns:1fr}
+    .shots{gap:8px}
     .btn{flex:1;justify-content:center}
   }
 </style>
@@ -151,7 +155,7 @@
     <div>
       <div class="tag"><span class="dot"></span>Open to internships &amp; junior roles</div>
       <h1>Hi, I'm <span class="hl">Iqra</span>.</h1>
-      <p class="role">.NET MVC Developer · SQL &amp; Database Design · Software Testing</p>
+      <p class="role">.NET MVC Developer · Android Developer · SQL &amp; Database Design · Software Testing</p>
       <p class="lead">Final-year Computer Science student at Iqra University, Karachi. I build full-stack web apps with .NET MVC, design clean relational databases, and enjoy solving problems with algorithms.</p>
       <div class="btns">
         <a class="btn primary" href="Iqra_CV_Public.pdf" target="_blank" rel="noopener">
@@ -197,7 +201,7 @@
       </div>
       <div class="stats">
         <div class="stat"><b>5 yrs</b><span>Teaching experience</span></div>
-        <div class="stat"><b>8</b><span>Academic projects</span></div>
+        <div class="stat"><b>9</b><span>Academic projects</span></div>
         <div class="stat"><b>7+</b><span>Programming languages</span></div>
         <div class="stat"><b>Final</b><span>Year, BS Computer Science</span></div>
       </div>
@@ -226,6 +230,11 @@
         <div class="chips"><span class="chip">Java</span><span class="chip">C / C++</span><span class="chip">Python</span><span class="chip">Assembly</span><span class="chip">Data Structures</span><span class="chip">Algorithms</span></div>
       </div>
       <div class="skill">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></div>
+        <h3>Mobile Development</h3>
+        <div class="chips"><span class="chip">Java (Android)</span><span class="chip">XML Layouts</span><span class="chip">Material Design 3</span><span class="chip">SQLite</span><span class="chip">Android Studio</span></div>
+      </div>
+      <div class="skill">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
         <h3>Testing &amp; Tools</h3>
         <div class="chips"><span class="chip">Software QA</span><span class="chip">Test Cases</span><span class="chip">Manual Testing</span><span class="chip">Git &amp; GitHub</span></div>
@@ -241,13 +250,27 @@
     <div class="filters" role="tablist">
       <button class="on" data-f="all">All</button>
       <button data-f="db">Database</button>
+      <button data-f="android">Android</button>
       <button data-f="algo">Algorithms</button>
       <button data-f="other">Testing &amp; Other</button>
     </div>
     <div class="projects">
 
+      <article class="proj wide" data-c="android">
+        <div class="proj-head"><h3>Basketly - Smart Grocery Planner</h3><span class="star">Featured</span></div>
+        <div class="course">Android App</div>
+        <p>An Android app to plan groceries and weekly meals, with category cards, sorting, an add-item dialog, favorites, a profile and dark mode. Designed with a custom warm 'Sunrise' theme.</p>
+        <div class="shots">
+          <img src="images/basketly-grocery_list.png" alt="Basketly grocery list screen with category cards" loading="lazy">
+          <img src="images/basketly-meal_planner.png" alt="Basketly weekly meal planner screen" loading="lazy">
+          <img src="images/basketly-favorites.png" alt="Basketly favorites screen" loading="lazy">
+        </div>
+        <div class="chips"><span class="chip">Java</span><span class="chip">XML</span><span class="chip">Material Design 3</span><span class="chip">Android</span></div>
+        <a class="proj-link" href="https://github.com/iqra559/Basketly" target="_blank" rel="noopener">View on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg></a>
+      </article>
+
       <article class="proj" data-c="db">
-        <div class="proj-head"><h3>Smart Disaster Response &amp; Resource Allocation System</h3><span class="star">Featured</span></div>
+        <div class="proj-head"><h3>Smart Disaster Response &amp; Resource Allocation System</h3></div>
         <div class="course">Database Systems</div>
         <p>A SQL Server database that manages disasters, affected areas, relief resources and their allocation to response teams. It automates allocation and reporting with stored procedures and triggers.</p>
         <div class="chips"><span class="chip">SQL Server</span><span class="chip">T-SQL</span><span class="chip">Joins</span><span class="chip">Stored Procedures</span><span class="chip">Triggers</span></div>
